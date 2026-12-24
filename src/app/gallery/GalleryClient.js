@@ -111,7 +111,13 @@ export default function Gallery() {
   }, [dispatchProgress]);
 
   const isCardActive = (id) => hoveredId === id || toggledId === id;
-  const toggleCard = (id) => setToggledId((prev) => (prev === id ? null : id));
+  const toggleCard = (id) => {
+    setToggledId((prev) => {
+      const next = prev === id ? null : id;
+      if (next === null) setHoveredId(null);
+      return next;
+    });
+  };
 
   const slots = Array.from({ length: TOTAL_SLOTS }, (_, index) =>
     index < photos.length ? photos[index] : null

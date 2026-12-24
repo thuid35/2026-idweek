@@ -106,6 +106,17 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
+.specialPhotoSlot:focus,
+.photoSlot:focus {
+    outline: none;
+}
+
+.specialPhotoSlot:focus-visible,
+.photoSlot:focus-visible {
+    outline: 2px solid #eb6100;
+    outline-offset: 4px;
+}
+
 .galleryContainer {
     width: 100%;
     max-width: 820px;

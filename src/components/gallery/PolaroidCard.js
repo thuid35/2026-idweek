@@ -35,8 +35,8 @@ export default function PolaroidCard({
       tabIndex={0}
       aria-pressed={isActive}
       aria-label={`${alt}，點擊切換動態效果`}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && onEnter()}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && onLeave()}
       onClick={onToggle}
       onKeyDown={handleKeyDown}
     >

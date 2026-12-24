@@ -103,24 +103,24 @@ export default function SprayClient() {
         <div className={styles.content_one_box1_image_container}>
           <Image src="/images/intro_spray/content/c1.png" alt="模型打磨步驟示意" fill sizes="200px" style={{ objectFit: 'cover' }} />
         </div>
-        <div className={styles.content_title_container} style={{ top: '40px', right: '50px' }}>
+        <div className={styles.content_title_container} style={{ top: '40px', right: '24px' }}>
           <div className={styles.content_title_container_number}>01</div>
-          <div className={styles.content_title_container_box} style={{ height: '220px' }}>
+          <div className={styles.content_title_container_box}>
             <h2 className={styles.content_title}>打磨</h2>
             <p className={styles.content_title_sub}>
               為了使模型的表面更光滑、質感更好，會使用砂紙將列印好的模型打磨，不同的材質列印打磨所花費時間與力氣也不同。
             </p>
           </div>
         </div>
-        <div className={styles.content_three_txt} style={{ top: '220px', right: '50px', left: 'auto' }}>
+        <div className={styles.content_three_txt} style={{ top: '220px', left: '16px' }}>
           如果是用 FDM、PLA 等材質，建議從 150 號砂紙打磨至 600~800 號砂紙；若模型使用光固化列印，可以從 400 號砂紙開始磨至 800 號砂紙。
         </div>
-        <div className={styles.paper_container} style={{ top: '400px', left: '-60px', rotate: '-20deg' }}>
+        <div className={styles.paper_container} style={{ top: '430px', left: '-25px', rotate: '-12deg' }}>
           <Image src="/images/paper/paper1.png" alt="" fill sizes="320px" style={{ objectFit: 'cover' }} />
           <div className={styles.paper_container_text} style={{ rotate: '8deg' }}>{randomTexts[0]}</div>
         </div>
-        <div className={styles.paper_container} style={{ top: '720px', right: '10px', width: '280px', height: '230px', zIndex: 2 }}>
-          <Image src="/images/paper/paper2.png" alt="" fill sizes="280px" style={{ objectFit: 'cover' }} />
+        <div className={styles.paper_container} style={{ top: '720px', right: '10px', width: '260px', height: '220px', zIndex: 2 }}>
+          <Image src="/images/paper/paper2.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
           <div className={styles.paper_container_text} style={{ rotate: '12deg' }}>{randomTexts[1]}</div>
         </div>
       </section>
@@ -137,22 +137,22 @@ export default function SprayClient() {
         <div className={styles.content_two_box1_image_container}>
           <Image src="/images/intro_spray/content/c2.png" alt="模型補土步驟示意" fill sizes="200px" style={{ objectFit: 'cover' }} />
         </div>
-        <div className={styles.content_title_container} style={{ top: '40px', left: '50px' }}>
+        <div className={styles.content_title_container} style={{ top: '40px', left: '24px' }}>
           <div className={styles.content_title_container_number}>02</div>
-          <div className={styles.content_title_container_box} style={{ height: '240px' }}>
+          <div className={styles.content_title_container_box}>
             <h2 className={styles.content_title}>補土</h2>
             <p className={styles.content_title_sub}>
               補起表面上的小洞使質感更好，常用的有汽車補土與蝴蝶補土。汽車補土用於微小的瑕疵，不用加入硬化劑，但會溶解噴漆，所以一定要在噴漆前使用！蝴蝶補土需要硬化劑，但可以補範圍較大的瑕疵。
             </p>
           </div>
         </div>
-        <div className={styles.paper_container} style={{ top: '400px', left: '-60px', width: '280px', height: '230px', rotate: '-20deg' }}>
-          <Image src="/images/paper/paper2.png" alt="" fill sizes="280px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '12deg' }}>{randomTexts[2]}</div>
+        <div className={styles.paper_container} style={{ top: '420px', left: '-20px', width: '260px', height: '220px', rotate: '-14deg' }}>
+          <Image src="/images/paper/paper2.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
+          <div className={styles.paper_container_text} style={{ rotate: '10deg' }}>{randomTexts[2]}</div>
         </div>
-        <div className={styles.paper_container} style={{ top: '620px', right: '50px', width: '280px', height: '230px', zIndex: 2 }}>
-          <Image src="/images/paper/paper3.png" alt="" fill sizes="280px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '13deg' }}>{randomTexts[3]}</div>
+        <div className={styles.paper_container} style={{ top: '640px', right: '20px', width: '260px', height: '220px', zIndex: 2 }}>
+          <Image src="/images/paper/paper3.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
+          <div className={styles.paper_container_text} style={{ rotate: '10deg' }}>{randomTexts[3]}</div>
         </div>
       </section>
 
@@ -168,9 +168,9 @@ export default function SprayClient() {
         <div className={styles.content_three_box1_image_container}>
           <Image src="/images/intro_spray/content/c3.png" alt="模型噴漆步驟示意" fill sizes="200px" style={{ objectFit: 'cover' }} />
         </div>
-        <div className={styles.content_title_container} style={{ top: '40px', right: '50px' }}>
+        <div className={styles.content_title_container} style={{ top: '40px', right: '24px' }}>
           <div className={styles.content_title_container_number}>03</div>
-          <div className={styles.content_title_container_box} style={{ height: '270px' }}>
+          <div className={styles.content_title_container_box}>
             <h2 className={styles.content_title}>噴漆</h2>
             <p className={styles.content_title_sub}>
               一定！絕對！要少量多次噴！否則你積漆流的眼淚會變成你流的眼淚！
@@ -180,17 +180,17 @@ export default function SprayClient() {
         <div className={styles.content_three_txt}>
           當噴漆上模型一眼就能看出模型在先前有沒有被細緻處理（打磨與補土的步驟），別抱著僥倖心態想用噴漆補起小凹洞，積漆後要從打磨開始重新處理…
         </div>
-        <div className={styles.paper_container} style={{ top: '400px', right: '-60px', width: '280px', height: '230px', rotate: '-20deg' }}>
-          <Image src="/images/paper/paper1.png" alt="" fill sizes="280px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '12deg' }}>{randomTexts[4]}</div>
+        <div className={styles.paper_container} style={{ top: '400px', right: '-15px', width: '260px', height: '220px', rotate: '-12deg' }}>
+          <Image src="/images/paper/paper1.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
+          <div className={styles.paper_container_text} style={{ rotate: '8deg' }}>{randomTexts[4]}</div>
         </div>
-        <div className={styles.paper_container} style={{ top: '860px', right: '10px', width: '280px', height: '230px' }}>
-          <Image src="/images/paper/paper3.png" alt="" fill sizes="280px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '12deg' }}>{randomTexts[5]}</div>
+        <div className={styles.paper_container} style={{ top: '850px', right: '10px', width: '260px', height: '220px' }}>
+          <Image src="/images/paper/paper3.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
+          <div className={styles.paper_container_text} style={{ rotate: '8deg' }}>{randomTexts[5]}</div>
         </div>
-        <div className={styles.paper_container} style={{ top: '600px', left: '-60px', width: '280px', height: '280px', rotate: '-20deg' }}>
-          <Image src="/images/paper/paper4.png" alt="" fill sizes="280px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '-20deg' }}>{randomTexts[6]}</div>
+        <div className={styles.paper_container} style={{ top: '600px', left: '-15px', width: '260px', height: '250px', rotate: '-10deg' }}>
+          <Image src="/images/paper/paper4.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
+          <div className={styles.paper_container_text} style={{ rotate: '-8deg' }}>{randomTexts[6]}</div>
         </div>
       </section>
     </div>

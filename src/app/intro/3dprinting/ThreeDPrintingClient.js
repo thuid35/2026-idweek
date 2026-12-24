@@ -145,16 +145,16 @@ export default function ThreeDPrintingClient() {
         <div className={styles.content_two_box1_image_container}>
           <Image src="/images/intro_3d/content/two/sh.png" alt="切片軟體圖層示意" fill sizes="200px" style={{ objectFit: 'cover' }} />
         </div>
-        <div className={styles.content_title_container} style={{ top: '40px', left: '50px' }}>
+        <div className={styles.content_title_container} style={{ top: '40px', left: '24px' }}>
           <div className={styles.content_title_container_number}>02</div>
-          <div className={styles.content_title_container_box} style={{ height: '240px' }}>
+          <div className={styles.content_title_container_box}>
             <h2 className={styles.content_title}>切片</h2>
             <p className={styles.content_title_sub}>
               將 3D 的建模轉換為 2D 的語言讓機器讀取的過程。因為機器列印時是圖層疊起的方式列印，可以將切片想像成將 3D 切成 2D 圖層的過程。
             </p>
           </div>
         </div>
-        <div className={styles.paper_container} style={{ top: '400px', left: '-60px', width: '280px', height: '230px', rotate: '-20deg' }}>
+        <div className={styles.paper_container} style={{ top: '420px', left: '-20px', width: '260px', height: '220px', rotate: '-14deg' }}>
           <Image src="/images/paper/paper2.png" alt="" fill sizes="280px" style={{ objectFit: 'cover' }} />
           <div className={styles.paper_container_text} style={{ rotate: '12deg' }}>{randomTexts[2]}</div>
         </div>
@@ -176,9 +176,9 @@ export default function ThreeDPrintingClient() {
         <div className={styles.content_three_box1_image_container}>
           <Image src="/images/intro_3d/content/three/printing.png" alt="3D 列印過程示意" fill sizes="200px" style={{ objectFit: 'cover' }} />
         </div>
-        <div className={styles.content_title_container} style={{ top: '40px', right: '50px' }}>
+        <div className={styles.content_title_container} style={{ top: '40px', right: '24px' }}>
           <div className={styles.content_title_container_number}>03</div>
-          <div className={styles.content_title_container_box} style={{ height: '270px' }}>
+          <div className={styles.content_title_container_box}>
             <h2 className={styles.content_title}>列印</h2>
             <p className={styles.content_title_sub}>
               根據列印的材質不同，成型原理、精細度、成本、材料和後處理也不同，這邊簡單以 FDM 與光固化舉例。FDM 是將線材融化從噴嘴擠出成型，精細度較低、後續處理較麻煩，但成本較低。

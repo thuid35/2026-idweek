@@ -387,8 +387,8 @@
     width: 80vw;
     /* 縮減寬度，為右側圖片留出空間 */
     height: 100vh;
-    background: rgba(66, 66, 66, 0.8);
-    /* Semi-transparent background */
+    background: rgba(24, 24, 24, 0.94);
+    /* Semi-transparent dark background for legible text */
     backdrop-filter: blur(10px);
     /* Add blur effect */
     -webkit-backdrop-filter: blur(10px);
@@ -426,7 +426,7 @@
     /* 確保在選單內容之上 */
     -webkit-filter: invert(1) contrast(500%);
     filter: invert(1) contrast(500%);
-    opacity: 0.5;
+    opacity: 0.2;
   }
 
   .menuContainer.open {
