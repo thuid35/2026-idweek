@@ -1,0 +1,77 @@
+.container {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  color: #fff;
+  padding: 2rem;
+  text-align: center;
+  margin-top: 100px;
+}
+
+.code {
+  font-size: clamp(8rem, 20vw, 15rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: linear-gradient(180deg, #fff 0%, #666 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  font-family: var(--font-kanit, monospace);
+}
+
+.subtitleRow {
+  margin-top: -1rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.line {
+  width: 50px;
+  height: 2px;
+  background: #333;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  font-weight: normal;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.description {
+  font-size: 1.2rem;
+  max-width: 600px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 3rem;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-radius: 50px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border: 1px solid #fff;
+}
+
+.homeLink:hover,
+.homeLink:focus-visible {
+  background: #000;
+  color: #fff;
+}

@@ -1,11 +1,26 @@
 import './globals.css';
 import { Suspense } from 'react';
+import { Kanit, Inter } from 'next/font/google';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import SmoothScrollProvider from '../components/providers/SmoothScrollProvider';
 import Loader from '../components/ui/Loader';
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
+
+const kanit = Kanit({
+  subsets: ['latin'],
+  weight: ['400', '700', '900'],
+  variable: '--font-kanit',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '800'],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 export const metadata = {
   metadataBase: new URL('https://idweek.thuid.net'),
@@ -66,21 +81,21 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="zh-TW">
+    <html lang="zh-TW" className={`${kanit.variable} ${inter.variable}`}>
       <body>
         <SmoothScrollProvider>
           <Suspense fallback={null}>
-            <Loader/>
+            <Loader />
           </Suspense>
-          <Header/>
+          <Header />
           <main style={{ minHeight: '100vh' }}>
             {children}
           </main>
-          <Footer/>
+          <Footer />
         </SmoothScrollProvider>
-        <Analytics/>
-        <SpeedInsights/>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
-};
+}

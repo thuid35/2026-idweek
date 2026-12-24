@@ -1,14 +1,19 @@
 'use client';
 
-import { useLayoutEffect, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export function useGsapContext(scope) {
-  const ctx = useRef();
+  const ctx = useRef(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     ctx.current = gsap.context(() => {}, scope);
-    return () => ctx.current.revert();
+    return () => ctx.current?.revert();
   }, [scope]);
 
   return ctx;
@@ -27,7 +32,7 @@ export function Reveal({ children, className, delay = 0 }) {
           opacity: 1,
           duration: 1,
           ease: 'power3.out',
-          delay: delay,
+          delay,
           scrollTrigger: {
             trigger: ref.current,
             start: 'top 80%',
@@ -44,4 +49,4 @@ export function Reveal({ children, className, delay = 0 }) {
       {children}
     </div>
   );
-};
+}

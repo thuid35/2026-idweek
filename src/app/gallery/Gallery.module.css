@@ -53,7 +53,7 @@
     font-weight: 700;
     color: #ffffff;
     margin: 0;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter, sans-serif);
     text-align: center;
 }
 
@@ -84,7 +84,7 @@
     font-weight: 600;
     color: #ffffff;
     margin: 0;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter, sans-serif);
     text-align: center;
 }
 
@@ -187,7 +187,7 @@
     font-size: 48px;
     font-weight: 700;
     color: #666;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter, sans-serif);
 }
 
 /* 響應式設計 - 調整容器寬度和間距，但保持 2 列佈局 */
@@ -285,7 +285,7 @@
     color: #ffffff;
     /* margin-top: 100px; Removed and moved to wrapper */
     margin: 0;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter, sans-serif);
     letter-spacing: 2px;
     text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
 }
@@ -295,7 +295,7 @@
     font-size: 18px;
     color: #aaaaaa;
     margin-top: 85px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter, sans-serif);
     letter-spacing: 1px;
     line-height: 1.5;
     width: 300px;
@@ -307,7 +307,7 @@
     font-weight: 600;
     color: #ffb22d;
     margin-top: 24px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter, sans-serif);
     letter-spacing: 1px;
 }
 

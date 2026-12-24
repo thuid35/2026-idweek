@@ -4,155 +4,144 @@ import { useState, useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import styles from './Loader.module.css';
 
+const EXTERNAL_PROGRESS_ROUTES = new Set(['/gallery']);
+
 export default function Loader() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [ progress, setProgress ] = useState(0);
-  const [ isVisible, setIsVisible ] = useState(true);
+  const routeKey = `${pathname}?${searchParams.toString()}`;
+  const isExternalRoute = EXTERNAL_PROGRESS_ROUTES.has(pathname);
+
+  const [prevRouteKey, setPrevRouteKey] = useState(routeKey);
+  const [progress, setProgress] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
+
   const isInitialLoad = useRef(true);
   const intervalRef = useRef(null);
-  const useExternalProgress = useRef(false);
+  const hideTimeoutRef = useRef(null);
+  const fallbackTimeoutRef = useRef(null);
+  const routeCompletedRef = useRef(false);
+
+  // Immediately reset loader state on route change without a 1-frame flash
+  if (prevRouteKey !== routeKey) {
+    setPrevRouteKey(routeKey);
+    setProgress(0);
+    setIsVisible(true);
+  }
+
+  const clearTimers = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    if (hideTimeoutRef.current) {
+      clearTimeout(hideTimeoutRef.current);
+      hideTimeoutRef.current = null;
+    }
+    if (fallbackTimeoutRef.current) {
+      clearTimeout(fallbackTimeoutRef.current);
+      fallbackTimeoutRef.current = null;
+    }
+  };
 
   useEffect(() => {
-    // Reset and start animation on path or search params change
-    startLoading();
-  }, [ pathname, searchParams ]);
+    clearTimers();
+    routeCompletedRef.current = false;
+
+    const finishLoading = () => {
+      if (routeCompletedRef.current) return;
+      routeCompletedRef.current = true;
+      clearTimers();
+      setProgress(100);
+      hideTimeoutRef.current = setTimeout(() => {
+        setIsVisible(false);
+        hideTimeoutRef.current = null;
+      }, 300);
+    };
+
+    const handleExternalProgress = (event) => {
+      if (routeCompletedRef.current) return;
+      const { progress: externalProgress, isComplete } = event.detail ?? {};
+      if (typeof externalProgress !== 'number') return;
+
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+
+      const clamped = Math.max(0, Math.min(100, Math.round(externalProgress)));
+      setProgress((prev) => Math.max(prev, clamped));
+
+      if (isComplete || clamped >= 100) {
+        finishLoading();
+      }
+    };
+
+    window.addEventListener('updateLoadingProgress', handleExternalProgress);
+
+    if (isExternalRoute) {
+      // Wait for real page progress (e.g. Gallery images), with a safety fallback
+      fallbackTimeoutRef.current = setTimeout(() => {
+        finishLoading();
+      }, 6000);
+    } else {
+      let currentProgress = 0;
+      intervalRef.current = setInterval(() => {
+        if (routeCompletedRef.current) {
+          clearTimers();
+          return;
+        }
+
+        let maxProgress = 100;
+        if (isInitialLoad.current) {
+          if (typeof document !== 'undefined' && document.readyState !== 'complete') {
+            maxProgress = 99;
+          } else {
+            isInitialLoad.current = false;
+          }
+        }
+
+        const increment = Math.floor(Math.random() * 12) + 8;
+        currentProgress = Math.min(currentProgress + increment, maxProgress);
+        setProgress((prev) => Math.max(prev, currentProgress));
+
+        if (currentProgress >= 100) {
+          finishLoading();
+        }
+      }, 60);
+    }
+
+    return () => {
+      window.removeEventListener('updateLoadingProgress', handleExternalProgress);
+      clearTimers();
+    };
+  }, [routeKey, isExternalRoute]);
 
   // 滾動鎖定：當 Loader 顯示時禁止滾動
   useEffect(() => {
     if (isVisible) {
-      // 鎖定滾動
       document.body.style.overflow = 'hidden';
       document.body.style.height = '100vh';
     } else {
-      // 恢復滾動
       document.body.style.overflow = '';
       document.body.style.height = '';
     }
 
-    // 清理函數
     return () => {
       document.body.style.overflow = '';
       document.body.style.height = '';
     };
   }, [isVisible]);
 
-  // 監聽外部進度更新事件
-  useEffect(() => {
-    const handleExternalProgress = (event) => {
-      const { progress: externalProgress, isComplete } = event.detail;
-      
-      // 標記使用外部進度
-      useExternalProgress.current = true;
-      
-      // 清除自動進度的 interval
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-      
-      // 更新進度
-      setProgress(Math.round(externalProgress));
-      
-      // 如果完成，隱藏 loader
-      if (isComplete && externalProgress >= 100) {
-        setTimeout(() => {
-          setIsVisible(false);
-          useExternalProgress.current = false;
-        }, 500);
-      }
-    };
-
-    window.addEventListener('updateLoadingProgress', handleExternalProgress);
-    
-    return () => {
-      window.removeEventListener('updateLoadingProgress', handleExternalProgress);
-    };
-  }, []);
-
-  const startLoading = () => {
-    setIsVisible(true);
-    setProgress(0);
-    useExternalProgress.current = false;
-
-    let currentProgress = 0;
-    const interval = setInterval(() => {
-      // 如果使用外部進度，停止自動進度
-      if (useExternalProgress.current) {
-        clearInterval(interval);
-        return;
-      }
-
-      // Logic to determine max progress based on loading state
-      let maxProgress = 100;
-      
-      // On initial load, wait for document complete
-      if (isInitialLoad.current) {
-        if (typeof document !== 'undefined' && document.readyState !== 'complete') {
-          maxProgress = 99;
-        } else {
-          // Once loaded, mark initial load as done
-          isInitialLoad.current = false;
-        }
-      }
-
-      // Random increment between 5 and 15
-      const increment = Math.floor(Math.random() * 10) + 5;
-      
-      // Calculate potential new progress
-      let nextProgress = currentProgress + increment;
-
-      // Cap at maxProgress
-      if (nextProgress > maxProgress) {
-        nextProgress = maxProgress;
-      }
-
-      currentProgress = nextProgress;
-
-      // If we reached 100, finish
-      if (currentProgress >= 100) {
-        currentProgress = 100;
-        clearInterval(interval);
-        setTimeout(() => {
-          setIsVisible(false);
-        }, 500); // Keep 100% visible for a moment
-      }
-
-      setProgress(currentProgress);
-    }, 80); // Update values every X ms
-
-    intervalRef.current = interval;
-
-    return () => clearInterval(interval);
-  };
-
-  // Initial load listener
-  useEffect(() => {
-    const handleLoad = () => {
-      // This will allow the interval to proceed past 99
-      // isInitialLoad.current will be checked in the interval
-    };
-
-    if (typeof window !== 'undefined') {
-      if (document.readyState === 'complete') {
-        // Already loaded
-      } else {
-        window.addEventListener('load', handleLoad);
-      }
-    }
-
-    return () => {
-      if (typeof window !== 'undefined') {
-        window.removeEventListener('load', handleLoad);
-      }
-    };
-  }, []);
-
   return (
-    <div id="loader_container" className={`${styles.loaderContainer} ${!isVisible ? styles.hidden : ''}`}>
+    <div
+      id="loader_container"
+      className={`${styles.loaderContainer} ${!isVisible ? styles.hidden : ''}`}
+      aria-hidden={!isVisible}
+    >
       <div className={styles.progressContainer}>
         <div className={styles.percentage}>{progress}</div>
       </div>
     </div>
   );
-};
+}

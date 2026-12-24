@@ -293,7 +293,7 @@
 /* Menu Container */
 .menuContainer {
   display: flex;
-  align-items: left;
+  align-items: center;
 }
 
 .menu {
@@ -323,6 +323,12 @@
 
 .dropdownTrigger {
   font-weight: 500;
+  font-size: inherit;
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 0.25rem;

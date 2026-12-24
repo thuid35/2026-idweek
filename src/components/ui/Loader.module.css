@@ -38,7 +38,7 @@
     line-height: 1;
     font-weight: bold;
     color: #EB6100;
-    font-family: 'Kanit', sans-serif;
+    font-family: var(--font-kanit, sans-serif);
     /* Use the requested font */
     margin: 0;
 }

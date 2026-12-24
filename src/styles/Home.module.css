@@ -1,265 +1,156 @@
 .container {
-    position: relative;
-    width: 100%;
+  position: relative;
+  width: 100%;
 }
 
 .hero {
-    height: 100vh;
-    /* Fallback */
-    height: 100dvh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    z-index: 10;
-    pointer-events: none;
-    overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 .zoomWrapper {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    position: relative;
-    background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: var(--background);
 }
 
-/* Replaced zoomBackground with heroImage styles */
 .heroImage {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  will-change: transform, opacity;
 }
 
 .titleWrapper {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-    /* Overlay on top of heroImage */
-    pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .titleGraph {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Removed heroContent, title, subtitle as requested */
-
-.section {
-    min-height: 80vh;
-    padding: 4rem 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border-bottom: 1px solid #333;
-    background: #1a1a1a;
-    position: relative;
-    z-index: 20;
-}
-
-.sectionTitle {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-    text-align: center;
-    color: #fff;
-}
-
-.sectionContent {
-    max-width: 800px;
-    text-align: center;
-    line-height: 1.6;
-    font-size: 1.1rem;
-    color: #ddd;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
 }
 
 /* Marquee and Separator Line */
 .marqueeWrapper {
-    position: relative;
-    /* Changed from absolute to relative for normal flow */
-    width: 100%;
-    z-index: 20;
-    /* Same as other sections */
-    padding: 2rem 0;
-    /* Add some spacing */
-    background-color: var(--background);
-    opacity: 0;
-    /* Hidden by default, controlled by GSAP */
-    margin-top: -1px;
-    /* Overlap slightly if needed or just normal flow */
+  position: relative;
+  width: 100%;
+  z-index: 20;
+  padding: 2rem 0;
+  background-color: var(--background);
+  opacity: 0;
+  margin-top: -1px;
 }
 
 .separatorLine {
-    width: 0%;
-    /* Starts at 0, grows with GSAP */
-    height: 1px;
-    background-color: rgba(255, 255, 255, 0.7);
-    margin: 1rem auto;
-    /* Space above and below */
+  width: 0%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.7);
+  margin: 1rem auto;
 }
 
 .marqueeContainer {
-    width: 100%;
-    overflow: hidden;
-    white-space: nowrap;
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-.marqueeContent {
-    display: inline-block;
-    padding-left: 100%;
-    /* Start off-screen */
-    animation: marquee 15s linear infinite;
+.marqueeInner {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  animation: scrollRight 10s linear infinite;
 }
 
 .marqueeText {
-    font-size: 2rem;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.8);
-    display: inline-block;
-}
-
-@keyframes marquee {
-    0% {
-        transform: translateX(0);
-    }
-
-    100% {
-        transform: translateX(100%);
-        /* Move to right */
-    }
-}
-
-/* If we want standard continuous marquee (seamless loop), we need duplicate text. 
-   But "text moving from left to right" usually implies just entering and exiting, or looping. 
-   For a seamless loop moving Left -> Right, we'd start at -100% and move to 0. 
-   Or if it's "scrolling text", usually it's Right -> Left.
-   User said "From Left to Right moving", so ->>>> direction.
-   Let's adjust keyframes to move text from left to right.
-*/
-@keyframes marqueeLeftToRight {
-    0% {
-        transform: translateX(-100%);
-    }
-
-    100% {
-        transform: translateX(100vw);
-    }
-}
-
-.marqueeContent {
-    /* Override the simpler one above for better control if needed, but sticking to basic CSS for now. */
-    /* We will use the keyframes defined below properly for continuous loop if possible */
-    display: flex;
-    width: fit-content;
-}
-
-/* Let's refine the marquee animation for "Left to Right" */
-/* The text should move ->>>> */
-
-.marqueeInner {
-    display: flex;
-    gap: 2rem;
-    /* Allow it to be wider than screen */
-    animation: scrollRight 10s linear infinite;
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+  display: inline-block;
 }
 
 @keyframes scrollRight {
-    from {
-        transform: translateX(-50%);
-    }
+  from {
+    transform: translateX(-50%);
+  }
 
-    to {
-        transform: translateX(0);
-    }
-}
-
-/* 
-Wait, standard "Marquee" usually duplicates content to loop seamless.
-If I have "Content Content", and I want to move Left to Right (<<<--- is R to L. --->>> is L to R).
-So content moves --->.
-If I start at -50% (halfway) and move to 0, it moves right.
-*/
-
-
-/* Mobile Styles */
-@media (max-width: 768px) {
-    .section {
-        padding: 3rem 1.5rem;
-        min-height: auto;
-    }
-
-    .sectionTitle {
-        font-size: 2rem;
-    }
-
-    .sectionContent {
-        font-size: 1rem;
-    }
-
-    .marqueeText {
-        font-size: 1.2rem;
-    }
+  to {
+    transform: translateX(0);
+  }
 }
 
 /* Scroll Indicator */
 .scrollIndicator {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    z-index: 20;
-    pointer-events: none;
-    opacity: 1;
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 1;
 }
 
 .scrollText {
-    color: #fff;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 300;
+  color: #fff;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 300;
 }
 
 .scrollArrow {
-    width: 24px;
-    height: 24px;
-    animation: float 2s ease-in-out infinite;
+  width: 24px;
+  height: 24px;
+  animation: float 2s ease-in-out infinite;
 }
 
 .scrollArrow svg {
-    width: 100%;
-    height: 100%;
-    fill: #fff;
+  width: 100%;
+  height: 100%;
+  fill: #fff;
 }
 
 @keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
 
-    0%,
-    100% {
-        transform: translateY(0);
-    }
+  50% {
+    transform: translateY(10px);
+  }
+}
 
-    50% {
-        transform: translateY(10px);
-    }
+@media (max-width: 768px) {
+  .marqueeText {
+    font-size: 1.2rem;
+  }
 }
