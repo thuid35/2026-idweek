@@ -3,217 +3,217 @@
         {
             "id": 1,
             "src": "/images/classmate_p/classmate_01.jpg",
-            "gifSrc": "/images/classmate_g/classmate_05.gif",
+            "gifSrc": "/images/classmate_g/classmate_05.webp",
             "alt": "同學照片 1"
         },
         {
             "id": 2,
             "src": "/images/classmate_p/classmate_02.jpg",
-            "gifSrc": "/images/classmate_g/classmate_01.gif",
+            "gifSrc": "/images/classmate_g/classmate_01.webp",
             "alt": "同學照片 2"
         },
         {
             "id": 3,
             "src": "/images/classmate_p/classmate_03.jpg",
-            "gifSrc": "/images/classmate_g/classmate_02.gif",
+            "gifSrc": "/images/classmate_g/classmate_02.webp",
             "alt": "同學照片 3"
         },
         {
             "id": 4,
             "src": "/images/classmate_p/classmate_04.jpg",
-            "gifSrc": "/images/classmate_g/classmate_03.gif",
+            "gifSrc": "/images/classmate_g/classmate_03.webp",
             "alt": "同學照片 4"
         },
         {
             "id": 5,
             "src": "/images/classmate_p/classmate_05.jpg",
-            "gifSrc": "/images/classmate_g/classmate_04.gif",
+            "gifSrc": "/images/classmate_g/classmate_04.webp",
             "alt": "同學照片 5"
         },
         {
             "id": 6,
             "src": "/images/classmate_p/classmate_06.jpg",
-            "gifSrc": "/images/classmate_g/classmate_06.gif",
+            "gifSrc": "/images/classmate_g/classmate_06.webp",
             "alt": "同學照片 6"
         },
         {
             "id": 7,
             "src": "/images/classmate_p/classmate_07.jpg",
-            "gifSrc": "/images/classmate_g/classmate_07.gif",
+            "gifSrc": "/images/classmate_g/classmate_07.webp",
             "alt": "同學照片 7"
         },
         {
             "id": 8,
             "src": "/images/classmate_p/classmate_08.jpg",
-            "gifSrc": "/images/classmate_g/classmate_08.gif",
+            "gifSrc": "/images/classmate_g/classmate_08.webp",
             "alt": "同學照片 8"
         },
         {
             "id": 9,
             "src": "/images/classmate_p/classmate_09.jpg",
-            "gifSrc": "/images/classmate_g/classmate_09.gif",
+            "gifSrc": "/images/classmate_g/classmate_09.webp",
             "alt": "同學照片 9"
         },
         {
             "id": 10,
             "src": "/images/classmate_p/classmate_10.jpg",
-            "gifSrc": "/images/classmate_g/classmate_10.gif",
+            "gifSrc": "/images/classmate_g/classmate_10.webp",
             "alt": "同學照片 10"
         },
         {
             "id": 11,
             "src": "/images/classmate_p/classmate_11.jpg",
-            "gifSrc": "/images/classmate_g/classmate_12.gif",
+            "gifSrc": "/images/classmate_g/classmate_12.webp",
             "alt": "同學照片 11"
         },
         {
             "id": 12,
             "src": "/images/classmate_p/classmate_12.jpg",
-            "gifSrc": "/images/classmate_g/classmate_13.gif",
+            "gifSrc": "/images/classmate_g/classmate_13.webp",
             "alt": "同學照片 12"
         },
         {
             "id": 13,
             "src": "/images/classmate_p/classmate_13.jpg",
-            "gifSrc": "/images/classmate_g/classmate_14.gif",
+            "gifSrc": "/images/classmate_g/classmate_14.webp",
             "alt": "同學照片 13"
         },
         {
             "id": 14,
             "src": "/images/classmate_p/classmate_14.jpg",
-            "gifSrc": "/images/classmate_g/classmate_15.gif",
+            "gifSrc": "/images/classmate_g/classmate_15.webp",
             "alt": "同學照片 14"
         },
         {
             "id": 15,
             "src": "/images/classmate_p/classmate_15.jpg",
-            "gifSrc": "/images/classmate_g/classmate_16.gif",
+            "gifSrc": "/images/classmate_g/classmate_16.webp",
             "alt": "同學照片 15"
         },
         {
             "id": 16,
             "src": "/images/classmate_p/classmate_16.jpg",
-            "gifSrc": "/images/classmate_g/classmate_17.gif",
+            "gifSrc": "/images/classmate_g/classmate_17.webp",
             "alt": "同學照片 16"
         },
         {
             "id": 17,
             "src": "/images/classmate_p/classmate_17.jpg",
-            "gifSrc": "/images/classmate_g/classmate_18.gif",
+            "gifSrc": "/images/classmate_g/classmate_18.webp",
             "alt": "同學照片 17"
         },
         {
             "id": 18,
             "src": "/images/classmate_p/classmate_18.jpg",
-            "gifSrc": "/images/classmate_g/classmate_19.gif",
+            "gifSrc": "/images/classmate_g/classmate_19.webp",
             "alt": "同學照片 18"
         },
         {
             "id": 19,
             "src": "/images/classmate_p/classmate_19.jpg",
-            "gifSrc": "/images/classmate_g/classmate_21.gif",
+            "gifSrc": "/images/classmate_g/classmate_21.webp",
             "alt": "同學照片 19"
         },
         {
             "id": 20,
             "src": "/images/classmate_p/classmate_20.jpg",
-            "gifSrc": "/images/classmate_g/classmate_22.gif",
+            "gifSrc": "/images/classmate_g/classmate_22.webp",
             "alt": "同學照片 20"
         },
         {
             "id": 21,
             "src": "/images/classmate_p/classmate_21.jpg",
-            "gifSrc": "/images/classmate_g/classmate_23.gif",
+            "gifSrc": "/images/classmate_g/classmate_23.webp",
             "alt": "同學照片 21"
         },
         {
             "id": 22,
             "src": "/images/classmate_p/classmate_22.jpg",
-            "gifSrc": "/images/classmate_g/classmate_24.gif",
+            "gifSrc": "/images/classmate_g/classmate_24.webp",
             "alt": "同學照片 22"
         },
         {
             "id": 23,
             "src": "/images/classmate_p/classmate_23.jpg",
-            "gifSrc": "/images/classmate_g/classmate_25.gif",
+            "gifSrc": "/images/classmate_g/classmate_25.webp",
             "alt": "同學照片 23"
         },
         {
             "id": 24,
             "src": "/images/classmate_p/classmate_24.jpg",
-            "gifSrc": "/images/classmate_g/classmate_26.gif",
+            "gifSrc": "/images/classmate_g/classmate_26.webp",
             "alt": "同學照片 24"
         },
         {
             "id": 25,
             "src": "/images/classmate_p/classmate_25.jpg",
-            "gifSrc": "/images/classmate_g/classmate_27.gif",
+            "gifSrc": "/images/classmate_g/classmate_27.webp",
             "alt": "同學照片 25"
         },
         {
             "id": 26,
             "src": "/images/classmate_p/classmate_26.jpg",
-            "gifSrc": "/images/classmate_g/classmate_38.gif",
+            "gifSrc": "/images/classmate_g/classmate_38.webp",
             "alt": "同學照片 26"
         },
         {
             "id": 27,
             "src": "/images/classmate_p/classmate_27.jpg",
-            "gifSrc": "/images/classmate_g/classmate_28.gif",
+            "gifSrc": "/images/classmate_g/classmate_28.webp",
             "alt": "同學照片 27"
         },
         {
             "id": 28,
             "src": "/images/classmate_p/classmate_28.jpg",
-            "gifSrc": "/images/classmate_g/classmate_29.gif",
+            "gifSrc": "/images/classmate_g/classmate_29.webp",
             "alt": "同學照片 28"
         },
         {
             "id": 29,
             "src": "/images/classmate_p/classmate_29.jpg",
-            "gifSrc": "/images/classmate_g/classmate_30.gif",
+            "gifSrc": "/images/classmate_g/classmate_30.webp",
             "alt": "同學照片 29"
         },
         {
             "id": 30,
             "src": "/images/classmate_p/classmate_30.jpg",
-            "gifSrc": "/images/classmate_g/classmate_31.gif",
+            "gifSrc": "/images/classmate_g/classmate_31.webp",
             "alt": "同學照片 30"
         },
         {
             "id": 31,
             "src": "/images/classmate_p/classmate_31.jpg",
-            "gifSrc": "/images/classmate_g/classmate_32.gif",
+            "gifSrc": "/images/classmate_g/classmate_32.webp",
             "alt": "同學照片 31"
         },
         {
             "id": 32,
             "src": "/images/classmate_p/classmate_32.jpg",
-            "gifSrc": "/images/classmate_g/classmate_33.gif",
+            "gifSrc": "/images/classmate_g/classmate_33.webp",
             "alt": "同學照片 32"
         },
         {
             "id": 33,
             "src": "/images/classmate_p/classmate_33.jpg",
-            "gifSrc": "/images/classmate_g/classmate_34.gif",
+            "gifSrc": "/images/classmate_g/classmate_34.webp",
             "alt": "同學照片 33"
         },
         {
             "id": 34,
             "src": "/images/classmate_p/classmate_34.jpg",
-            "gifSrc": "/images/classmate_g/classmate_35.gif",
+            "gifSrc": "/images/classmate_g/classmate_35.webp",
             "alt": "同學照片 34"
         },
         {
             "id": 35,
             "src": "/images/classmate_p/classmate_35.jpg",
-            "gifSrc": "/images/classmate_g/classmate_36.gif",
+            "gifSrc": "/images/classmate_g/classmate_36.webp",
             "alt": "同學照片 35"
         },
         {
             "id": 36,
             "src": "/images/classmate_p/classmate_36.jpg",
-            "gifSrc": "/images/classmate_g/classmate_37.gif",
+            "gifSrc": "/images/classmate_g/classmate_37.webp",
             "alt": "同學照片 36"
         }
     ]

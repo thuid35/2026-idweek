@@ -14,14 +14,14 @@ const TEACHERS = [
     id: 'teacher1',
     name: '張俊元 老師',
     src: '/images/teachers_p/chang.jpg',
-    gifSrc: '/images/teachers_g/chang.gif',
+    gifSrc: '/images/teachers_g/chang.webp',
     alt: '張俊元老師拍立得照片',
   },
   {
     id: 'teacher2',
     name: '林淨暘 老師',
     src: '/images/teachers_p/lin.jpg',
-    gifSrc: '/images/teachers_g/lin.gif',
+    gifSrc: '/images/teachers_g/lin.webp',
     alt: '林淨暘老師拍立得照片',
   },
 ];
@@ -31,14 +31,14 @@ const COORDINATORS = [
     id: 'coordinator1',
     name: '吳廷恩',
     src: '/images/manager_p/wu.jpg',
-    gifSrc: '/images/manager_g/wu.gif',
+    gifSrc: '/images/manager_g/wu.webp',
     alt: '總召吳廷恩拍立得照片',
   },
   {
     id: 'coordinator2',
     name: '李昀蓁',
     src: '/images/manager_p/lee.jpg',
-    gifSrc: '/images/manager_g/lee.gif',
+    gifSrc: '/images/manager_g/lee.webp',
     alt: '副總召李昀蓁拍立得照片',
   },
 ];
@@ -58,6 +58,8 @@ const TRACKED_IMAGE_COUNT =
   COORDINATORS.length +
   Math.min(EAGER_CLASSMATE_COUNT, classmatesData.photos.length);
 
+const HERO_ANIMATIONS = [...TEACHERS, ...COORDINATORS].map((item) => item.gifSrc);
+
 export default function Gallery() {
   const photos = classmatesData.photos;
   const [hoveredId, setHoveredId] = useState(null);
@@ -65,6 +67,25 @@ export default function Gallery() {
 
   const loadedIdsRef = useRef(new Set());
   const isCompletedRef = useRef(false);
+  const heroPrefetchedRef = useRef(false);
+
+  const prefetchHeroAnimations = useCallback(() => {
+    if (heroPrefetchedRef.current || typeof window === 'undefined') return;
+    heroPrefetchedRef.current = true;
+
+    const run = () => {
+      HERO_ANIMATIONS.forEach((src) => {
+        const img = new window.Image();
+        img.src = src;
+      });
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(run, { timeout: 2000 });
+    } else {
+      setTimeout(run, 300);
+    }
+  }, []);
 
   const dispatchProgress = useCallback((progress, isComplete = false) => {
     if (typeof window === 'undefined') return;
@@ -86,19 +107,20 @@ export default function Gallery() {
 
       if (isComplete) {
         isCompletedRef.current = true;
+        prefetchHeroAnimations();
       }
 
       dispatchProgress(progress, isComplete);
     },
-    [dispatchProgress]
+    [dispatchProgress, prefetchHeroAnimations]
   );
 
   useEffect(() => {
     const loadedIds = loadedIdsRef.current;
-    // Safety fallback so loading never stalls on slow or flaky networks
     const maxTimeout = setTimeout(() => {
       if (!isCompletedRef.current) {
         isCompletedRef.current = true;
+        prefetchHeroAnimations();
         dispatchProgress(100, true);
       }
     }, 5000);
@@ -108,7 +130,7 @@ export default function Gallery() {
       loadedIds.clear();
       isCompletedRef.current = false;
     };
-  }, [dispatchProgress]);
+  }, [dispatchProgress, prefetchHeroAnimations]);
 
   const isCardActive = (id) => hoveredId === id || toggledId === id;
   const toggleCard = (id) => {
