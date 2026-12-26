@@ -6,9 +6,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-bottom: 6rem;
 }
 
-/* Shared centered editorial canvas so layout stays intact on desktop & mobile */
+/* Shared centered editorial canvas (mobile base: 480px) */
 .cover_container,
 .content_intro_container,
 .content_one_container,
@@ -17,6 +18,17 @@
   width: 100%;
   max-width: 480px;
   position: relative;
+}
+
+/* Mobile-only layout helpers: unwrap desktop structural containers on mobile so absolute coords stay exact */
+.mobileGridLines {
+  display: block;
+}
+
+.stepHeader,
+.stepVisualCol,
+.notesStage {
+  display: contents;
 }
 
 /* COVER Container */
@@ -100,6 +112,7 @@
   align-items: center;
   justify-content: center;
   border: #ffffff solid 1px;
+  border-top: none;
 }
 
 .cover_subtitle_text {
@@ -116,6 +129,50 @@
   width: 160px;
   height: 160px;
   rotate: -15deg;
+}
+
+/* Specific cover & intro accent positions (mobile defaults) */
+.sprayCoverAccent {
+  top: 480px;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  width: 126px;
+  height: 178px;
+}
+
+.sprayIntroAccent1 {
+  top: -60px;
+  right: 90px;
+  bottom: auto;
+  width: 100px;
+  height: 200px;
+}
+
+.sprayIntroAccent2 {
+  top: 280px;
+  left: -10px;
+  right: auto;
+  bottom: auto;
+  width: 100px;
+  height: 200px;
+}
+
+.tdIntroAccent1 {
+  top: -60px;
+  right: 90px;
+  bottom: auto;
+  width: 100px;
+  height: 100px;
+}
+
+.tdIntroAccent2 {
+  top: 280px;
+  left: -50px;
+  right: auto;
+  bottom: auto;
+  width: 200px;
+  height: 200px;
 }
 
 /* CONTENT Intro Container */
@@ -272,6 +329,22 @@
   flex-direction: column;
 }
 
+/* Mobile-exact title card coordinates */
+.titlePosRight {
+  top: 40px;
+  right: 24px;
+}
+
+.titlePosRightWide {
+  top: 40px;
+  right: 50px;
+}
+
+.titlePosLeft {
+  top: 40px;
+  left: 24px;
+}
+
 .content_title_container_number {
   color: #eb6100;
   font-size: 80px;
@@ -329,6 +402,10 @@
   justify-content: center;
 }
 
+.paperImg {
+  object-fit: cover;
+}
+
 .paper_container_text {
   width: 60%;
   display: flex;
@@ -340,6 +417,115 @@
   font-weight: 500;
   text-align: center;
   z-index: 10;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Mobile-exact sticky-note placements (Spray) */
+.sprayNote1 {
+  top: 430px;
+  left: -25px;
+  rotate: -12deg;
+}
+
+.sprayNote2 {
+  top: 720px;
+  right: 10px;
+  width: 260px;
+  height: 220px;
+  z-index: 2;
+}
+
+.sprayNote3 {
+  top: 420px;
+  left: -20px;
+  width: 260px;
+  height: 220px;
+  rotate: -14deg;
+}
+
+.sprayNote4 {
+  top: 640px;
+  right: 20px;
+  width: 260px;
+  height: 220px;
+  z-index: 2;
+}
+
+.sprayNote5 {
+  top: 400px;
+  right: -15px;
+  width: 260px;
+  height: 220px;
+  rotate: -12deg;
+}
+
+.sprayNote6 {
+  top: 850px;
+  right: 10px;
+  width: 260px;
+  height: 220px;
+}
+
+.sprayNote7 {
+  top: 600px;
+  left: -15px;
+  width: 260px;
+  height: 250px;
+  rotate: -10deg;
+}
+
+/* Mobile-exact sticky-note placements (3D Printing) */
+.tdNote1 {
+  top: 300px;
+  left: -60px;
+}
+
+.tdNote2 {
+  top: 720px;
+  left: 10px;
+  width: 280px;
+  height: 230px;
+  z-index: 2;
+}
+
+.tdNote3 {
+  top: 420px;
+  left: -20px;
+  width: 260px;
+  height: 220px;
+  rotate: -14deg;
+}
+
+.tdNote4 {
+  top: 620px;
+  right: 50px;
+  width: 280px;
+  height: 230px;
+  z-index: 2;
+}
+
+.tdNote5 {
+  top: 400px;
+  right: -60px;
+  width: 280px;
+  height: 230px;
+  rotate: -20deg;
+}
+
+.tdNote6 {
+  top: 860px;
+  right: 10px;
+  width: 280px;
+  height: 230px;
+}
+
+.tdNote7 {
+  top: 600px;
+  left: -60px;
+  width: 280px;
+  height: 280px;
+  rotate: -20deg;
 }
 
 .content_one_box2_image_container {
@@ -391,6 +577,19 @@
   color: #ffffff;
 }
 
+.sprayStep1Txt {
+  top: 220px;
+  left: 16px;
+}
+
+.stepImage {
+  object-fit: cover;
+}
+
+.stepImageContain {
+  object-fit: cover;
+}
+
 @media (max-width: 420px) {
   .cover_container {
     margin-top: 120px;
@@ -411,5 +610,532 @@
   .content_title_container_box {
     width: 165px;
     padding: 16px;
+  }
+}
+
+/* =========================================================
+   DESKTOP EDITORIAL LAYOUT (>= 769px)
+   Preserves the exact dark / orange / white hairline / torn-paper
+   zine identity while expanding to a spacious desktop canvas.
+   ========================================================= */
+@media (min-width: 769px) {
+  .container {
+    padding: 0 2rem 8rem;
+  }
+
+  .cover_container,
+  .content_intro_container,
+  .content_one_container,
+  .content_two_container,
+  .content_three_container {
+    max-width: 1040px;
+  }
+
+  /* Cover Section */
+  .cover_container {
+    height: 620px;
+    margin-top: 130px;
+    overflow: visible;
+  }
+
+  .cover_title_left {
+    top: 64px;
+    left: 24px;
+  }
+
+  .cover_title_right {
+    top: 64px;
+    right: 24px;
+  }
+
+  .cover_title {
+    width: 270px;
+    height: 255px;
+    padding: 20px;
+  }
+
+  .cover_title_text {
+    font-size: 82px;
+  }
+
+  .cover_title_text_pressed {
+    font-size: 32px;
+    transform: scaleX(2.85);
+    margin: 2px 0;
+  }
+
+  .cover_subtitle {
+    width: 270px;
+    height: auto;
+    min-height: 96px;
+    padding: 18px 20px;
+  }
+
+  .cover_subtitle_text {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .cover_image_right {
+    top: 40px;
+    right: 24px;
+    width: 440px;
+    height: 460px;
+  }
+
+  .cover_image_left {
+    top: 10px;
+    left: 36px;
+    width: 390px;
+    height: 580px;
+  }
+
+  .cover__late_image_container {
+    right: 110px;
+    bottom: 24px;
+    width: 210px;
+    height: 165px;
+  }
+
+  .sprayCoverAccent {
+    top: 410px;
+    left: 330px;
+    width: 155px;
+    height: 215px;
+  }
+
+  /* Intro Statement Section */
+  .content_intro_container {
+    height: 410px;
+    margin-top: 110px;
+  }
+
+  .content_intro_box1 {
+    height: 150px;
+  }
+
+  .content_intro_box1_box1 {
+    width: 56%;
+    align-items: flex-start;
+    padding: 0 44px;
+  }
+
+  .content_intro_box1_box1_title {
+    font-size: 28px;
+    line-height: 1.45;
+  }
+
+  .content_intro_box2 {
+    top: 150px;
+    height: 240px;
+  }
+
+  .content_intro_box2_box1 {
+    width: 78%;
+    align-items: flex-start;
+    padding: 36px 56px;
+  }
+
+  .content_intro_box2_box1_title {
+    font-size: 17px;
+    line-height: 1.85;
+    max-width: 640px;
+  }
+
+  .sprayIntroAccent1 {
+    top: -45px;
+    right: 110px;
+    width: 125px;
+    height: 225px;
+  }
+
+  .sprayIntroAccent2 {
+    top: 205px;
+    left: 24px;
+    width: 115px;
+    height: 230px;
+  }
+
+  .tdIntroAccent1 {
+    top: -40px;
+    right: 130px;
+    width: 140px;
+    height: 140px;
+  }
+
+  .tdIntroAccent2 {
+    top: 195px;
+    left: -10px;
+    width: 220px;
+    height: 220px;
+  }
+
+  /* Step Sections (01, 02, 03) */
+  .mobileGridLines {
+    display: none;
+  }
+
+  .content_one_container,
+  .content_two_container,
+  .content_three_container {
+    height: auto;
+    margin-top: 120px;
+    padding: 0 0 48px;
+    border-top: 1px solid rgba(255, 255, 255, 0.85);
+    border-bottom: none;
+  }
+
+  .content_three_container {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+    padding-bottom: 56px;
+  }
+
+  /* Subtle architectural blueprint vertical center-rail */
+  .content_one_container::before,
+  .content_two_container::before,
+  .content_three_container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stepHeader {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4.5rem;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+    padding: 0 0 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .stepHeaderReverse .stepVisualCol {
+    order: 2;
+    align-items: flex-end;
+  }
+
+  .stepHeaderReverse .content_title_container {
+    order: 1;
+    justify-self: start;
+  }
+
+  .stepVisualCol {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+  }
+
+  .content_one_box1_image_container,
+  .content_two_box1_image_container,
+  .content_three_box1_image_container {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 340px;
+    height: 340px;
+    border: 1px solid #ffffff;
+    background-color: #141414;
+    overflow: hidden;
+  }
+
+  /* Wide 16:10 frame for Fusion 360 screenshot so "AUTODESK Fusion" is never clipped */
+  .fusionImageContainer {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .stepImageContain {
+    object-fit: contain;
+    background-color: #ffffff;
+  }
+
+  /* Orange Step Card */
+  .content_title_container {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    justify-self: end;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 24px;
+  }
+
+  .titlePosRight,
+  .titlePosRightWide,
+  .titlePosLeft {
+    top: auto;
+    right: auto;
+    left: auto;
+  }
+
+  .content_title_container_number {
+    font-size: 108px;
+    transform: translateY(32px);
+    padding-right: 12px;
+  }
+
+  .content_title_container_box {
+    width: 100%;
+    min-height: 220px;
+    padding: 32px 30px;
+    gap: 16px;
+  }
+
+  .content_title {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .content_title_sub {
+    font-size: 15.5px;
+    line-height: 1.75;
+    font-weight: 400;
+  }
+
+  /* Auxiliary technical notes under step visual */
+  .content_three_txt,
+  .sprayStep1Txt {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 380px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.88);
+    padding: 18px 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(26, 26, 26, 0.7);
+  }
+
+  /* Torn-Paper Sticky Notes Stage */
+  .notesStage {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 2rem;
+    position: relative;
+    z-index: 2;
+    padding: 56px 16px 24px;
+    min-height: 360px;
+  }
+
+  /* Subtle horizontal guide rule across the middle of the collage band */
+  .notesStage::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 52%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .paper_container {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 330px;
+    height: 295px;
+    flex: 0 1 340px;
+    z-index: 2;
+    transition: transform 0.25s ease;
+  }
+
+  .paper_container:hover {
+    transform: scale(1.03);
+    z-index: 5;
+  }
+
+  .paperImg {
+    object-fit: contain;
+  }
+
+  .paper_container_text {
+    width: 60%;
+    max-width: 210px;
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 20px 6px 8px;
+  }
+
+  /* Per-paper safe zone nudges to keep clear of torn edges & paperclips */
+  .paperType1 {
+    width: 370px;
+    height: 350px;
+  }
+
+  .paperType1 .paper_container_text {
+    width: 48%;
+    max-width: 165px;
+    padding: 32px 6px 10px;
+  }
+
+  .paperType2 {
+    width: 340px;
+    height: 285px;
+  }
+
+  .paperType2 .paper_container_text {
+    width: 58%;
+    padding: 24px 18px 8px 4px;
+  }
+
+  .paperType3 {
+    width: 365px;
+    height: 255px;
+  }
+
+  .paperType3 .paper_container_text {
+    width: 66%;
+    max-width: 235px;
+    padding: 12px 10px 10px;
+  }
+
+  .paperType4 {
+    width: 330px;
+    height: 330px;
+  }
+
+  .paperType4 .paper_container_text {
+    width: 56%;
+    padding-top: 26px;
+  }
+
+  /* Staggered zine rhythm on desktop */
+  .sprayNote1,
+  .sprayNote3,
+  .tdNote1,
+  .tdNote3 {
+    rotate: -9deg;
+    margin-top: -18px;
+  }
+
+  .sprayNote2,
+  .sprayNote4,
+  .tdNote2,
+  .tdNote4 {
+    rotate: 3deg;
+    margin-top: 24px;
+  }
+
+  .sprayNote5,
+  .tdNote5 {
+    rotate: -8deg;
+    margin-top: -20px;
+  }
+
+  .sprayNote6,
+  .tdNote6 {
+    rotate: 2deg;
+    margin-top: 28px;
+  }
+
+  .sprayNote7,
+  .tdNote7 {
+    rotate: -6deg;
+    margin-top: -6px;
+  }
+
+  /* 3-item collage row (Step 01 3D Printing & Step 03 both pages) */
+  .notesStageThree {
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 56px 0 24px;
+  }
+
+  .notesStageThree .paper_container {
+    width: 310px;
+    height: 285px;
+    flex: 0 1 325px;
+  }
+
+  .notesStageThree .paperType1 {
+    width: 345px;
+    height: 325px;
+  }
+
+  .notesStageThree .paperType1 .paper_container_text {
+    width: 46%;
+    max-width: 152px;
+  }
+
+  .notesStageThree .paperType3 {
+    width: 335px;
+    height: 245px;
+  }
+
+  .notesStageThree .paperType4 {
+    width: 315px;
+    height: 315px;
+  }
+
+  .content_one_box2_image_container {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 230px;
+    height: 310px;
+    flex-shrink: 0;
+    z-index: 2;
+    transform: rotate(3deg);
+  }
+}
+
+/* Tablet / smaller desktop adjustment (769px–1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .cover_container {
+    height: 560px;
+  }
+
+  .cover_image_right {
+    width: 360px;
+    height: 380px;
+  }
+
+  .cover_image_left {
+    width: 320px;
+    height: 490px;
+  }
+
+  .stepHeader {
+    gap: 2.5rem;
+  }
+
+  .content_one_box1_image_container,
+  .content_two_box1_image_container,
+  .content_three_box1_image_container {
+    width: 280px;
+    height: 280px;
+  }
+
+  .fusionImageContainer {
+    width: 100%;
+    height: auto;
+  }
+
+  .notesStage,
+  .notesStageThree {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
   }
 }

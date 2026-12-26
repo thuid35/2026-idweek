@@ -8,7 +8,7 @@ export default function Goods() {
       display: 'flex', 
       justifyContent: 'center', 
       alignItems: 'center', 
-      height: '60vh',
+      minHeight: 'calc(100vh - 180px)',
       flexDirection: 'column'
     }}>
       <h1 style={{ 

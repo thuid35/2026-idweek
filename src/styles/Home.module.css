@@ -37,11 +37,19 @@
   will-change: transform, opacity;
 }
 
+.heroBgImg {
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+
 .titleWrapper {
   position: absolute;
   inset: 0;
   width: 100%;
+  max-width: 1280px;
   height: 100%;
+  margin: 0 auto;
+  padding: 5.5rem 2.5rem 4rem;
   z-index: 2;
   pointer-events: none;
 }
@@ -53,12 +61,17 @@
   will-change: transform, opacity;
 }
 
+.titleGraphImg {
+  object-fit: contain;
+  object-position: left center;
+}
+
 /* Marquee and Separator Line */
 .marqueeWrapper {
   position: relative;
   width: 100%;
   z-index: 20;
-  padding: 2rem 0;
+  padding: 3.5rem 0 2.5rem;
   background-color: var(--background);
   opacity: 0;
   margin-top: -1px;
@@ -81,16 +94,16 @@
 
 .marqueeInner {
   display: flex;
-  gap: 2rem;
   width: max-content;
-  animation: scrollRight 10s linear infinite;
+  animation: scrollRight 22s linear infinite;
 }
 
 .marqueeText {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
   font-weight: 700;
   color: rgba(255, 255, 255, 0.8);
   display: inline-block;
+  flex-shrink: 0;
 }
 
 @keyframes scrollRight {
@@ -150,6 +163,28 @@
 }
 
 @media (max-width: 768px) {
+  .heroBgImg {
+    object-position: center;
+  }
+
+  .titleWrapper {
+    max-width: none;
+    padding: 0;
+  }
+
+  .titleGraphImg {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .marqueeWrapper {
+    padding: 2rem 0;
+  }
+
+  .marqueeInner {
+    animation-duration: 16s;
+  }
+
   .marqueeText {
     font-size: 1.2rem;
   }

@@ -4,7 +4,7 @@ import { useState, useRef } from 'react';
 import Image from 'next/image';
 import styles from '@/app/gallery/Gallery.module.css';
 
-const PHOTO_SIZES = '(max-width: 600px) 140px, (max-width: 1200px) 350px, 400px';
+const PHOTO_SIZES = '(max-width: 600px) 140px, (max-width: 768px) 320px, 310px';
 
 export default function PolaroidCard({
   src,

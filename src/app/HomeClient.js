@@ -116,7 +116,7 @@ export default function Home() {
               fill
               priority
               sizes="100vw"
-              style={{ objectFit: 'cover' }}
+              className={styles.heroBgImg}
             />
           </div>
           <div ref={titleWrapperRef} className={styles.titleWrapper}>
@@ -126,8 +126,8 @@ export default function Home() {
                 alt="2025 東海工設週主視覺標題"
                 fill
                 priority
-                sizes="100vw"
-                style={{ objectFit: 'cover' }}
+                sizes="(max-width: 768px) 100vw, 60vw"
+                className={styles.titleGraphImg}
               />
             </div>
           </div>
@@ -148,10 +148,10 @@ export default function Home() {
         <div className={styles.marqueeContainer}>
           <div className={styles.marqueeInner}>
             <span className={styles.marqueeText}>
-              ❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;
+              ❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;
             </span>
             <span className={styles.marqueeText}>
-              ❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;
+              ❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;❬ ɪɴᴋᴜʙᴀᴛɪᴏɴ ❭&nbsp;&nbsp;&nbsp;&nbsp;⌏❬ 孵化 ❭ ⌌&nbsp;&nbsp;&nbsp;&nbsp;
             </span>
           </div>
         </div>

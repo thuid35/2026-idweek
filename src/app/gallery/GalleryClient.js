@@ -44,10 +44,10 @@ const COORDINATORS = [
 ];
 
 const CORNER_DECORATIONS = [
-  { id: 'can1', src: '/images/items/can1.png', width: 250, height: 400, style: { top: '-160px', left: '-100px', rotate: '-15deg' } },
-  { id: 'can2', src: '/images/items/can2.png', width: 300, height: 350, style: { top: '110px', right: '-400px', rotate: '15deg' } },
-  { id: 'tamiyacan', src: '/images/items/tamiyacan.png', width: 140, height: 300, style: { top: '650px', left: '-20px', rotate: '-15deg' } },
-  { id: 'can3', src: '/images/items/can3.png', width: 160, height: 300, style: { top: '750px', right: '-460px', rotate: '15deg' } },
+  { id: 'can1', src: '/images/items/can1.png', width: 220, height: 300, className: styles.cornerCan1 },
+  { id: 'can2', src: '/images/items/can2.png', width: 260, height: 260, className: styles.cornerCan2 },
+  { id: 'tamiyacan', src: '/images/items/tamiyacan.png', width: 130, height: 260, className: styles.cornerTamiya },
+  { id: 'can3', src: '/images/items/can3.png', width: 140, height: 280, className: styles.cornerCan3 },
 ];
 
 // Track actual rendered above-the-fold / initial images (no duplicate raw downloads)
@@ -150,13 +150,13 @@ export default function Gallery() {
       <div className={styles.pageHeader}>
         <div className={styles.titleWrapper}>
           <h1 className={styles.mainTitle}>設計師照片</h1>
-          <div style={{ position: 'absolute', top: '-50px', right: '-170px', width: '180px', height: '180px' }} aria-hidden="true">
+          <div className={styles.cameraDecor} aria-hidden="true">
             <Image
               src="/images/items/camera.png"
               alt=""
               fill
               priority
-              sizes="180px"
+              sizes="(max-width: 600px) 110px, 180px"
               style={{ objectFit: 'contain' }}
               onLoad={() => handleTrackedImageReady('camera')}
               onError={() => handleTrackedImageReady('camera')}
@@ -171,14 +171,14 @@ export default function Gallery() {
 
       <div className={styles.teacherGroupWrapper}>
         {CORNER_DECORATIONS.map((item) => (
-          <div key={item.id} className={styles.pageCornerPhoto} style={item.style} aria-hidden="true">
+          <div key={item.id} className={`${styles.pageCornerPhoto} ${item.className}`} aria-hidden="true">
             <Image
               src={item.src}
               alt=""
               width={item.width}
               height={item.height}
               loading="eager"
-              style={{ objectFit: 'cover' }}
+              style={{ objectFit: 'contain' }}
               onLoad={() => handleTrackedImageReady(item.id)}
               onError={() => handleTrackedImageReady(item.id)}
             />

@@ -42,8 +42,8 @@ export default function SprayClient() {
             alt="噴漆罐主視覺"
             fill
             priority
-            sizes="300px"
-            style={{ objectFit: 'cover' }}
+            sizes="(max-width: 768px) 300px, 460px"
+            style={{ objectFit: 'contain' }}
             className={styles.sway_animation}
           />
         </div>
@@ -56,8 +56,8 @@ export default function SprayClient() {
             <h2 className={styles.cover_subtitle_text}>製作模型時上色的步驟，除了「噴」我們還會...</h2>
           </div>
         </div>
-        <div className={styles.cover__late_image_container} style={{ top: '480px', left: '0px', width: '126px', height: '178px' }} aria-hidden="true">
-          <Image src="/images/intro_spray/cover/can1.png" alt="" fill sizes="126px" style={{ objectFit: 'cover' }} />
+        <div className={`${styles.cover__late_image_container} ${styles.sprayCoverAccent}`} aria-hidden="true">
+          <Image src="/images/intro_spray/cover/can1.png" alt="" fill sizes="(max-width: 768px) 126px, 160px" style={{ objectFit: 'contain' }} />
         </div>
       </section>
 
@@ -82,115 +82,145 @@ export default function SprayClient() {
             </p>
           </div>
         </div>
-        <div className={styles.cover__late_image_container} style={{ top: '-60px', right: '90px', width: '100px', height: '200px' }} aria-hidden="true">
-          <Image src="/images/intro_spray/cover/can2.png" alt="" fill sizes="100px" style={{ objectFit: 'cover' }} />
+        <div className={`${styles.cover__late_image_container} ${styles.sprayIntroAccent1}`} aria-hidden="true">
+          <Image src="/images/intro_spray/cover/can2.png" alt="" fill sizes="(max-width: 768px) 100px, 140px" style={{ objectFit: 'contain' }} />
         </div>
-        <div className={styles.cover__late_image_container} style={{ top: '280px', left: '-10px', width: '100px', height: '200px' }} aria-hidden="true">
-          <Image src="/images/intro_spray/cover/can3.png" alt="" fill sizes="100px" style={{ objectFit: 'cover' }} />
+        <div className={`${styles.cover__late_image_container} ${styles.sprayIntroAccent2}`} aria-hidden="true">
+          <Image src="/images/intro_spray/cover/can3.png" alt="" fill sizes="(max-width: 768px) 100px, 140px" style={{ objectFit: 'contain' }} />
         </div>
       </section>
 
       {/* CONTENT One Space */}
       <section className={styles.content_one_container}>
-        <div className={styles.hor_line} style={{ top: '140px', width: '100%', left: 0 }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '315px', width: '40%', right: 0 }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '465px', width: '80%', right: 0 }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '515px', width: '80%', right: 0 }} aria-hidden="true" />
-        <div className={styles.ver_line} style={{ top: '200px', height: '266px', right: '200px' }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '715px', width: '90%', right: 0 }} aria-hidden="true" />
-        <div className={styles.ver_line} style={{ top: '715px', height: '180px', right: '353px' }} aria-hidden="true" />
-
-        <div className={styles.content_one_box1_image_container}>
-          <Image src="/images/intro_spray/content/c1.png" alt="模型打磨步驟示意" fill sizes="200px" style={{ objectFit: 'cover' }} />
+        <div className={styles.mobileGridLines} aria-hidden="true">
+          <div className={styles.hor_line} style={{ top: '140px', width: '100%', left: 0 }} />
+          <div className={styles.hor_line} style={{ top: '315px', width: '40%', right: 0 }} />
+          <div className={styles.hor_line} style={{ top: '465px', width: '80%', right: 0 }} />
+          <div className={styles.hor_line} style={{ top: '515px', width: '80%', right: 0 }} />
+          <div className={styles.ver_line} style={{ top: '200px', height: '266px', right: '200px' }} />
+          <div className={styles.hor_line} style={{ top: '715px', width: '90%', right: 0 }} />
+          <div className={styles.ver_line} style={{ top: '715px', height: '180px', right: '353px' }} />
         </div>
-        <div className={styles.content_title_container} style={{ top: '40px', right: '24px' }}>
-          <div className={styles.content_title_container_number}>01</div>
-          <div className={styles.content_title_container_box}>
-            <h2 className={styles.content_title}>打磨</h2>
-            <p className={styles.content_title_sub}>
-              為了使模型的表面更光滑、質感更好，會使用砂紙將列印好的模型打磨，不同的材質列印打磨所花費時間與力氣也不同。
-            </p>
+
+        <div className={styles.stepHeader}>
+          <div className={styles.stepVisualCol}>
+            <div className={styles.content_one_box1_image_container}>
+              <Image src="/images/intro_spray/content/c1.png" alt="模型打磨步驟示意" fill sizes="(max-width: 768px) 200px, 340px" className={styles.stepImage} />
+            </div>
+            <div className={`${styles.content_three_txt} ${styles.sprayStep1Txt}`}>
+              如果是用 FDM、PLA 等材質，建議從 150 號砂紙打磨至 600~800 號砂紙；若模型使用光固化列印，可以從 400 號砂紙開始磨至 800 號砂紙。
+            </div>
+          </div>
+
+          <div className={`${styles.content_title_container} ${styles.titlePosRight}`}>
+            <div className={styles.content_title_container_number}>01</div>
+            <div className={styles.content_title_container_box}>
+              <h2 className={styles.content_title}>打磨</h2>
+              <p className={styles.content_title_sub}>
+                為了使模型的表面更光滑、質感更好，會使用砂紙將列印好的模型打磨，不同的材質列印打磨所花費時間與力氣也不同。
+              </p>
+            </div>
           </div>
         </div>
-        <div className={styles.content_three_txt} style={{ top: '220px', left: '16px' }}>
-          如果是用 FDM、PLA 等材質，建議從 150 號砂紙打磨至 600~800 號砂紙；若模型使用光固化列印，可以從 400 號砂紙開始磨至 800 號砂紙。
-        </div>
-        <div className={styles.paper_container} style={{ top: '430px', left: '-25px', rotate: '-12deg' }}>
-          <Image src="/images/paper/paper1.png" alt="" fill sizes="320px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '8deg' }}>{randomTexts[0]}</div>
-        </div>
-        <div className={styles.paper_container} style={{ top: '720px', right: '10px', width: '260px', height: '220px', zIndex: 2 }}>
-          <Image src="/images/paper/paper2.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '12deg' }}>{randomTexts[1]}</div>
+
+        <div className={styles.notesStage}>
+          <div className={`${styles.paper_container} ${styles.paperType1} ${styles.sprayNote1}`}>
+            <Image src="/images/paper/paper1.png" alt="" fill sizes="(max-width: 768px) 320px, 340px" className={styles.paperImg} />
+            <div className={styles.paper_container_text} style={{ rotate: '8deg' }}>{randomTexts[0]}</div>
+          </div>
+          <div className={`${styles.paper_container} ${styles.paperType2} ${styles.sprayNote2}`}>
+            <Image src="/images/paper/paper2.png" alt="" fill sizes="(max-width: 768px) 260px, 340px" className={styles.paperImg} />
+            <div className={styles.paper_container_text} style={{ rotate: '12deg' }}>{randomTexts[1]}</div>
+          </div>
         </div>
       </section>
 
       {/* CONTENT Two Space */}
       <section className={styles.content_two_container}>
-        <div className={styles.hor_line} style={{ top: '140px', width: '100%', left: 0 }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '315px', width: '40%', right: 0 }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '465px', width: '80%', right: 0 }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '515px', width: '80%', right: 0 }} aria-hidden="true" />
-        <div className={styles.ver_line} style={{ top: '100px', height: '180px', right: '200px' }} aria-hidden="true" />
-        <div className={styles.ver_line} style={{ top: '500px', height: '180px', right: '200px' }} aria-hidden="true" />
-
-        <div className={styles.content_two_box1_image_container}>
-          <Image src="/images/intro_spray/content/c2.png" alt="模型補土步驟示意" fill sizes="200px" style={{ objectFit: 'cover' }} />
+        <div className={styles.mobileGridLines} aria-hidden="true">
+          <div className={styles.hor_line} style={{ top: '140px', width: '100%', left: 0 }} />
+          <div className={styles.hor_line} style={{ top: '315px', width: '40%', right: 0 }} />
+          <div className={styles.hor_line} style={{ top: '465px', width: '80%', right: 0 }} />
+          <div className={styles.hor_line} style={{ top: '515px', width: '80%', right: 0 }} />
+          <div className={styles.ver_line} style={{ top: '100px', height: '180px', right: '200px' }} />
+          <div className={styles.ver_line} style={{ top: '500px', height: '180px', right: '200px' }} />
         </div>
-        <div className={styles.content_title_container} style={{ top: '40px', left: '24px' }}>
-          <div className={styles.content_title_container_number}>02</div>
-          <div className={styles.content_title_container_box}>
-            <h2 className={styles.content_title}>補土</h2>
-            <p className={styles.content_title_sub}>
-              補起表面上的小洞使質感更好，常用的有汽車補土與蝴蝶補土。汽車補土用於微小的瑕疵，不用加入硬化劑，但會溶解噴漆，所以一定要在噴漆前使用！蝴蝶補土需要硬化劑，但可以補範圍較大的瑕疵。
-            </p>
+
+        <div className={`${styles.stepHeader} ${styles.stepHeaderReverse}`}>
+          <div className={styles.stepVisualCol}>
+            <div className={styles.content_two_box1_image_container}>
+              <Image src="/images/intro_spray/content/c2.png" alt="模型補土步驟示意" fill sizes="(max-width: 768px) 200px, 340px" className={styles.stepImage} />
+            </div>
+          </div>
+
+          <div className={`${styles.content_title_container} ${styles.titlePosLeft}`}>
+            <div className={styles.content_title_container_number}>02</div>
+            <div className={styles.content_title_container_box}>
+              <h2 className={styles.content_title}>補土</h2>
+              <p className={styles.content_title_sub}>
+                補起表面上的小洞使質感更好，常用的有汽車補土與蝴蝶補土。汽車補土用於微小的瑕疵，不用加入硬化劑，但會溶解噴漆，所以一定要在噴漆前使用！蝴蝶補土需要硬化劑，但可以補範圍較大的瑕疵。
+              </p>
+            </div>
           </div>
         </div>
-        <div className={styles.paper_container} style={{ top: '420px', left: '-20px', width: '260px', height: '220px', rotate: '-14deg' }}>
-          <Image src="/images/paper/paper2.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '10deg' }}>{randomTexts[2]}</div>
-        </div>
-        <div className={styles.paper_container} style={{ top: '640px', right: '20px', width: '260px', height: '220px', zIndex: 2 }}>
-          <Image src="/images/paper/paper3.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '10deg' }}>{randomTexts[3]}</div>
+
+        <div className={styles.notesStage}>
+          <div className={`${styles.paper_container} ${styles.paperType2} ${styles.sprayNote3}`}>
+            <Image src="/images/paper/paper2.png" alt="" fill sizes="(max-width: 768px) 260px, 340px" className={styles.paperImg} />
+            <div className={styles.paper_container_text} style={{ rotate: '10deg' }}>{randomTexts[2]}</div>
+          </div>
+          <div className={`${styles.paper_container} ${styles.paperType3} ${styles.sprayNote4}`}>
+            <Image src="/images/paper/paper3.png" alt="" fill sizes="(max-width: 768px) 260px, 365px" className={styles.paperImg} />
+            <div className={styles.paper_container_text} style={{ rotate: '10deg' }}>{randomTexts[3]}</div>
+          </div>
         </div>
       </section>
 
       {/* CONTENT Three Space */}
       <section className={styles.content_three_container}>
-        <div className={styles.hor_line} style={{ top: '140px', width: '100%', left: 0 }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '315px', width: '40%', right: 0 }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '515px', width: '100%', right: 0 }} aria-hidden="true" />
-        <div className={styles.ver_line} style={{ top: '100px', height: '180px', right: '200px' }} aria-hidden="true" />
-        <div className={styles.ver_line} style={{ top: '515px', height: '480px', right: '200px' }} aria-hidden="true" />
-        <div className={styles.hor_line} style={{ top: '1000px', width: '100%', right: 0 }} aria-hidden="true" />
-
-        <div className={styles.content_three_box1_image_container}>
-          <Image src="/images/intro_spray/content/c3.png" alt="模型噴漆步驟示意" fill sizes="200px" style={{ objectFit: 'cover' }} />
+        <div className={styles.mobileGridLines} aria-hidden="true">
+          <div className={styles.hor_line} style={{ top: '140px', width: '100%', left: 0 }} />
+          <div className={styles.hor_line} style={{ top: '315px', width: '40%', right: 0 }} />
+          <div className={styles.hor_line} style={{ top: '515px', width: '100%', right: 0 }} />
+          <div className={styles.ver_line} style={{ top: '100px', height: '180px', right: '200px' }} />
+          <div className={styles.ver_line} style={{ top: '515px', height: '480px', right: '200px' }} />
+          <div className={styles.hor_line} style={{ top: '1000px', width: '100%', right: 0 }} />
         </div>
-        <div className={styles.content_title_container} style={{ top: '40px', right: '24px' }}>
-          <div className={styles.content_title_container_number}>03</div>
-          <div className={styles.content_title_container_box}>
-            <h2 className={styles.content_title}>噴漆</h2>
-            <p className={styles.content_title_sub}>
-              一定！絕對！要少量多次噴！否則你積漆流的眼淚會變成你流的眼淚！
-            </p>
+
+        <div className={styles.stepHeader}>
+          <div className={styles.stepVisualCol}>
+            <div className={styles.content_three_box1_image_container}>
+              <Image src="/images/intro_spray/content/c3.png" alt="模型噴漆步驟示意" fill sizes="(max-width: 768px) 200px, 340px" className={styles.stepImage} />
+            </div>
+            <div className={styles.content_three_txt}>
+              當噴漆上模型一眼就能看出模型在先前有沒有被細緻處理（打磨與補土的步驟），別抱著僥倖心態想用噴漆補起小凹洞，積漆後要從打磨開始重新處理…
+            </div>
+          </div>
+
+          <div className={`${styles.content_title_container} ${styles.titlePosRight}`}>
+            <div className={styles.content_title_container_number}>03</div>
+            <div className={styles.content_title_container_box}>
+              <h2 className={styles.content_title}>噴漆</h2>
+              <p className={styles.content_title_sub}>
+                一定！絕對！要少量多次噴！否則你積漆流的眼淚會變成你流的眼淚！
+              </p>
+            </div>
           </div>
         </div>
-        <div className={styles.content_three_txt}>
-          當噴漆上模型一眼就能看出模型在先前有沒有被細緻處理（打磨與補土的步驟），別抱著僥倖心態想用噴漆補起小凹洞，積漆後要從打磨開始重新處理…
-        </div>
-        <div className={styles.paper_container} style={{ top: '400px', right: '-15px', width: '260px', height: '220px', rotate: '-12deg' }}>
-          <Image src="/images/paper/paper1.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '8deg' }}>{randomTexts[4]}</div>
-        </div>
-        <div className={styles.paper_container} style={{ top: '850px', right: '10px', width: '260px', height: '220px' }}>
-          <Image src="/images/paper/paper3.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '8deg' }}>{randomTexts[5]}</div>
-        </div>
-        <div className={styles.paper_container} style={{ top: '600px', left: '-15px', width: '260px', height: '250px', rotate: '-10deg' }}>
-          <Image src="/images/paper/paper4.png" alt="" fill sizes="260px" style={{ objectFit: 'cover' }} />
-          <div className={styles.paper_container_text} style={{ rotate: '-8deg' }}>{randomTexts[6]}</div>
+
+        <div className={`${styles.notesStage} ${styles.notesStageThree}`}>
+          <div className={`${styles.paper_container} ${styles.paperType1} ${styles.sprayNote5}`}>
+            <Image src="/images/paper/paper1.png" alt="" fill sizes="(max-width: 768px) 260px, 320px" className={styles.paperImg} />
+            <div className={styles.paper_container_text} style={{ rotate: '8deg' }}>{randomTexts[4]}</div>
+          </div>
+          <div className={`${styles.paper_container} ${styles.paperType4} ${styles.sprayNote7}`}>
+            <Image src="/images/paper/paper4.png" alt="" fill sizes="(max-width: 768px) 260px, 320px" className={styles.paperImg} />
+            <div className={styles.paper_container_text} style={{ rotate: '-8deg' }}>{randomTexts[6]}</div>
+          </div>
+          <div className={`${styles.paper_container} ${styles.paperType3} ${styles.sprayNote6}`}>
+            <Image src="/images/paper/paper3.png" alt="" fill sizes="(max-width: 768px) 260px, 340px" className={styles.paperImg} />
+            <div className={styles.paper_container_text} style={{ rotate: '8deg' }}>{randomTexts[5]}</div>
+          </div>
         </div>
       </section>
     </div>

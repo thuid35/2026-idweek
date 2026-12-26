@@ -33,9 +33,9 @@
 }
 
 .percentage {
-    font-size: 40vw;
-    /* Very large text */
-    line-height: 1;
+    font-size: clamp(7rem, min(38vw, 42vh), 22rem);
+    /* Large impactful counter without overflowing wide desktop viewports */
+    line-height: 0.9;
     font-weight: bold;
     color: #EB6100;
     font-family: var(--font-kanit, sans-serif);
